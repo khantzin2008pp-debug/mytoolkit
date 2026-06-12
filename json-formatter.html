@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON Formatter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Fredoka', sans-serif; margin: 0; 
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            min-height: 100vh; color: #6a515e; display: flex; flex-direction: column; align-items: center;
+        }
+        header { width: 100%; padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; }
+        
+        .card { 
+            background: rgba(255, 255, 255, 0.8); padding: 30px; 
+            border-radius: 35px; width: 90%; max-width: 700px;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.1);
+            text-align: center; margin-bottom: 20px;
+        }
+        textarea { 
+            width: 100%; height: 250px; border-radius: 25px; border: 3px solid #f8bbd0;
+            padding: 15px; font-size: 14px; margin: 15px 0; outline: none; box-sizing: border-box;
+            font-family: monospace;
+        }
+        .btn { 
+            padding: 12px 25px; border-radius: 50px; border: none; 
+            background: #d81b60; color: white; cursor: pointer; font-weight: bold; margin: 5px;
+            transition: 0.3s;
+        }
+        .btn:hover { opacity: 0.9; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+<header>
+    <button class="btn" onclick="history.back()">⬅ Back</button>
+    <button class="btn" onclick="toggleLanguage()">English / မြန်မာ</button>
+</header>
+
+<div class="card">
+    <h1 data-en="JSON Formatter" data-mm="JSON ပြင်ဆင်စက်">JSON Formatter</h1>
+    <textarea id="jsonInput" placeholder="Paste your JSON here..."></textarea>
+    
+    <div>
+        <button class="btn" onclick="formatJSON()" data-en="Format JSON" data-mm="JSON ပုံစံချရန်">Format JSON</button>
+        <button class="btn" onclick="copyJSON()" data-en="Copy" data-mm="ကူးယူရန်">Copy</button>
+        <button class="btn" onclick="clearJSON()" data-en="Clear" data-mm="ဖျက်ရန်">Clear</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // JSON ပုံစံချခြင်း
+    function formatJSON() {
+        try {
+            const input = document.getElementById('jsonInput').value;
+            const parsed = JSON.parse(input);
+            document.getElementById('jsonInput').value = JSON.stringify(parsed, null, 4);
+        } catch (e) {
+            alert("Invalid JSON!");
+        }
+    }
+    
+    // Copy လုပ်ခြင်း
+    function copyJSON() {
+        const copyText = document.getElementById("jsonInput");
+        copyText.select();
+        document.execCommand("copy");
+        alert("Copied to clipboard!");
+    }
+    
+    // အကုန်ဖျက်ခြင်း
+    function clearJSON() {
+        document.getElementById('jsonInput').value = '';
+    }
+</script>
+</body>
+</html>

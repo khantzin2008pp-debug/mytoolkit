@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MyToolKit Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Fredoka', sans-serif; margin: 0; 
+            /* Soft Pastel Gradient Background */
+            background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+            min-height: 100vh; color: #6a515e;
+        }
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 30px 5%; 
+        }
+        .logo { font-size: 28px; font-weight: 600; color: #d81b60; }
+        
+        .container { padding: 40px 5%; }
+        
+        /* Tool နေရာတွေ ညီညာအောင် grid နဲ့ စီထားသည် */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 25px; 
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        /* ချစ်စရာ Card ဒီဇိုင်း */
+        .tool-card { 
+            background: rgba(255, 255, 255, 0.7); 
+            padding: 30px 20px; 
+            border-radius: 35px; 
+            text-align: center; text-decoration: none; 
+            color: #d81b60; font-weight: 600;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.1);
+            border: 3px solid white;
+        }
+        .tool-card:hover { 
+            background: #ffffff;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(216, 27, 96, 0.2);
+        }
+        
+        .lang-btn { 
+            padding: 12px 30px; border-radius: 50px; border: none; 
+            background: #d81b60; color: white; font-weight: bold; cursor: pointer; 
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌸 MyToolKit</div>
+    <button class="lang-btn" onclick="toggleLanguage()">English / မြန်မာ</button>
+</header>
+
+<div class="container">
+    <div class="grid">
+        <a href="word-counter.html" class="tool-card" data-en="Word Counter" data-mm="စာလုံးရေတွက်စက်">Word Counter</a>
+        <a href="json-formatter.html" class="tool-card" data-en="JSON Formatter" data-mm="JSON ပြင်ဆင်စက်">JSON Formatter</a>
+        <a href="password-gen.html" class="tool-card" data-en="Password Gen" data-mm="စကားဝှက်ဖန်တီးစက်">Password Gen</a>
+        <a href="text-converter.html" class="tool-card" data-en="Text Converter" data-mm="စာသားပြောင်းစက်">Text Converter</a>
+        <a href="unit-converter.html" class="tool-card" data-en="Unit Converter" data-mm="ယူနစ်ပြောင်းစက်">Unit Converter</a>
+        <a href="color-picker.html" class="tool-card" data-en="Color Picker" data-mm="အရောင်ရွေးချယ်စက်">Color Picker</a>
+        <a href="base64.html" class="tool-card" data-en="Base64 Converter" data-mm="Base64 ပြောင်းစက်">Base64 Converter</a>
+        <a href="bmi-calc.html" class="tool-card" data-en="BMI Calculator" data-mm="BMI တွက်စက်">BMI Calculator</a>
+        <a href="discount.html" class="tool-card" data-en="Discount Calc" data-mm="ဈေးလျှော့နှုန်းတွက်စက်">Discount Calc</a>
+        <a href="todo-list.html" class="tool-card" data-en="To-Do List" data-mm="လုပ်ဆောင်ရန်စာရင်း">To-Do List</a>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
